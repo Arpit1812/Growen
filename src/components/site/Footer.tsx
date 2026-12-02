@@ -1,6 +1,40 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Instagram, Linkedin, Mail, MessageCircle, PhoneCall } from "lucide-react";
+import { CalendarDays, Linkedin, Mail, MessageCircle, PhoneCall } from "lucide-react";
 import { Logo } from "./Header";
+
+const CONTACT_LAUNCHERS = [
+  {
+    Icon: CalendarDays,
+    label: "Book a Conversation",
+    href: "https://calendly.com/hello-growenteam/30min",
+    external: true,
+    newTab: true,
+  },
+  {
+    Icon: PhoneCall,
+    label: "Callback",
+    href: "/contact",
+    external: false,
+    newTab: false,
+  },
+  {
+    Icon: MessageCircle,
+    label: "WhatsApp",
+    href: "https://wa.me/919022369802",
+    external: true,
+    newTab: true,
+  },
+  {
+    Icon: Mail,
+    label: "support@thegrowen.com",
+    href: "mailto:support@thegrowen.com",
+    external: true,
+    newTab: false,
+  },
+];
+
+const LAUNCHER_CLASS =
+  "group relative grid h-10 w-10 place-items-center rounded-full border border-ink-border text-ink-muted transition-colors hover:border-oxblood-soft hover:text-ink-foreground";
 
 export function Footer() {
   return (
@@ -78,17 +112,14 @@ export function Footer() {
           <div className="p-1">
             <p className="eyebrow text-ink-muted">Contact us</p>
             <div className="mt-4 flex gap-3">
-              {[
-                { Icon: CalendarDays, label: "Book a Conversation", href: "/contact", isMail: false },
-                { Icon: PhoneCall, label: "Callback", href: "/contact", isMail: false },
-                { Icon: MessageCircle, label: "WhatsApp", href: "/contact", isMail: false },
-                { Icon: Mail, label: "support@thegrowen.com", href: "mailto:support@thegrowen.com", isMail: true },
-              ].map(({ Icon, label, href, isMail }) => (
-                isMail ? (
+              {CONTACT_LAUNCHERS.map(({ Icon, label, href, external, newTab }) => (
+                external ? (
                   <a
                     key={label}
                     href={href}
-                    className="group relative grid h-10 w-10 place-items-center rounded-full border border-ink-border text-ink-muted transition-colors hover:border-oxblood-soft hover:text-ink-foreground"
+                    target={newTab ? "_blank" : undefined}
+                    rel={newTab ? "noopener noreferrer" : undefined}
+                    className={LAUNCHER_CLASS}
                     aria-label={label}
                   >
                     <Icon className="h-4 w-4" />
@@ -100,7 +131,7 @@ export function Footer() {
                   <Link
                     key={label}
                     to={href}
-                    className="group relative grid h-10 w-10 place-items-center rounded-full border border-ink-border text-ink-muted transition-colors hover:border-oxblood-soft hover:text-ink-foreground"
+                    className={LAUNCHER_CLASS}
                     aria-label={label}
                   >
                     <Icon className="h-4 w-4" />
@@ -112,12 +143,18 @@ export function Footer() {
               ))}
             </div>
             <div className="mt-4 flex gap-3 border-t border-ink-border/70 pt-4">
-              <span title="LinkedIn profile URL needed" aria-label="LinkedIn profile URL needed" className="grid h-9 w-9 place-items-center rounded-full border border-ink-border text-ink-muted">
+              <a
+                href="https://www.linkedin.com/company/growenteam/posts/?feedView=all"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Growen on LinkedIn"
+                className="group relative grid h-9 w-9 place-items-center rounded-full border border-ink-border text-ink-muted transition-colors hover:border-oxblood-soft hover:text-ink-foreground"
+              >
                 <Linkedin className="h-4 w-4" />
-              </span>
-              <span title="Instagram profile URL needed" aria-label="Instagram profile URL needed" className="grid h-9 w-9 place-items-center rounded-full border border-ink-border text-ink-muted">
-                <Instagram className="h-4 w-4" />
-              </span>
+                <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-ink-border bg-ink px-2.5 py-1.5 text-[11px] text-ink-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  LinkedIn
+                </span>
+              </a>
             </div>
           </div>
         </div>

@@ -38,8 +38,9 @@ Status key: `Done` = implemented and validated; `In progress` = currently being 
 
 ## 7. Footer & Social Launchers
 - [x] Replace static response-time sentence with per-icon hover tooltips. — Done
-- [x] Add “Book a Conversation” calendar launcher first. — Done (routes to the existing Contact page; dedicated scheduler URL was not provided)
-- [x] Add LinkedIn and Instagram icons in a second row. — Icons added; profile URLs are pending, so icons remain non-clickable until destinations are provided.
+- [x] Add “Book a Conversation” calendar launcher first. — Done (links to `https://calendly.com/hello-growenteam/30min`)
+- [x] Link WhatsApp launcher to `https://wa.me/919022369802`. — Done
+- [x] Add LinkedIn icon in a second row. — LinkedIn active (`https://www.linkedin.com/company/growenteam/posts/?feedView=all`); Instagram icon removed per request.
 
 ## Validation
 - [x] Run diagnostics on changed files — no errors found.
@@ -62,8 +63,6 @@ Status key: `Done` = implemented and validated; `In progress` = currently being 
 ## Remaining Inputs
 - Exact phrases requiring strict line breaks.
 - The unspecified “Pricing Cleanups”.
-- LinkedIn and Instagram profile URLs to activate the footer social icons.
-- Dedicated scheduling URL if “Book a Conversation” should open a calendar rather than the Contact page.
 
 ## Deployment Security
 - [x] Upgrade Vercel-flagged `@tanstack/react-start` to advisory-patched `1.168.60`, with compatible `@tanstack/react-router@1.170.41` and `@tanstack/router-plugin@1.168.42`; synchronize `package-lock.json` and `bun.lock`. — Done

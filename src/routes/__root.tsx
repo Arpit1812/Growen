@@ -116,7 +116,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "https://www.thegrowen.com",
           logo: "https://www.thegrowen.com/favicon.ico",
           email: "support@thegrowen.com",
-          sameAs: [],
+          sameAs: [
+            "https://www.linkedin.com/company/growenteam/posts/?feedView=all",
+          ],
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "customer support",
