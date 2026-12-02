@@ -629,14 +629,14 @@ function Assessment() {
               </div>
 
               {/* 5-Stage Stepper Bar */}
-              <div className="mt-4 grid grid-cols-5 gap-2 sm:gap-4 border-b border-border/70 pb-3">
+              <div className="mt-4 grid grid-cols-5 gap-1 sm:gap-4 border-b border-border/70 pb-3">
                 {stages.map((stage, idx) => {
                   const isActive = idx === currentStageIndex;
                   const isCompleted = idx < currentStageIndex;
                   return (
-                    <div key={stage} className="relative flex flex-col items-center">
+                    <div key={stage} className="relative flex flex-col items-center text-center">
                       <span
-                        className={`text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-colors ${
+                        className={`text-[9px] sm:text-xs font-bold tracking-wider uppercase transition-colors ${
                           isActive
                             ? "text-oxblood"
                             : isCompleted
@@ -644,7 +644,7 @@ function Assessment() {
                               : "text-muted-foreground/60"
                         }`}
                       >
-                        0{idx + 1} {stage}
+                        <span className="block sm:inline">0{idx + 1}</span> <span>{stage}</span>
                       </span>
                       <div
                         className={`mt-2.5 h-[3px] w-full rounded-full transition-all duration-300 ${
@@ -810,12 +810,22 @@ function Assessment() {
 
                       {/* 5-Level Maturity Meter Visual Scale */}
                       <div className="mt-6 flex flex-col gap-2">
-                        <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                          <span className={maturity.level === 1 ? "text-oxblood-soft" : ""}>L1 Disconnected</span>
-                          <span className={maturity.level === 2 ? "text-oxblood-soft" : ""}>L2 Reactive</span>
-                          <span className={maturity.level === 3 ? "text-oxblood-soft" : ""}>L3 Automated</span>
-                          <span className={maturity.level === 4 ? "text-oxblood-soft" : ""}>L4 Intelligent</span>
-                          <span className={maturity.level === 5 ? "text-oxblood-soft" : ""}>L5 Compounding</span>
+                        <div className="grid grid-cols-5 gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-ink-muted sm:text-[11px]">
+                          <span className={maturity.level === 1 ? "text-oxblood-soft" : ""}>
+                            L1 <span className="hidden sm:inline">Disconnected</span>
+                          </span>
+                          <span className={maturity.level === 2 ? "text-oxblood-soft" : ""}>
+                            L2 <span className="hidden sm:inline">Reactive</span>
+                          </span>
+                          <span className={maturity.level === 3 ? "text-oxblood-soft" : ""}>
+                            L3 <span className="hidden sm:inline">Automated</span>
+                          </span>
+                          <span className={maturity.level === 4 ? "text-oxblood-soft" : ""}>
+                            L4 <span className="hidden sm:inline">Intelligent</span>
+                          </span>
+                          <span className={maturity.level === 5 ? "text-oxblood-soft" : ""}>
+                            L5 <span className="hidden sm:inline">Compounding</span>
+                          </span>
                         </div>
                         <div className="grid grid-cols-5 gap-1.5">
                           {[1, 2, 3, 4, 5].map((lvl) => (
@@ -843,7 +853,7 @@ function Assessment() {
 
                 {/* 5-Stage Maturity Scorecard Grid */}
                 <div className="mt-10">
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-3.5">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-5 sm:gap-3.5">
                     {stages.map((stage) => {
                       const score = summary.stage[stage];
                       const isWeakest = stage === diagnosis.weakest;
@@ -853,7 +863,7 @@ function Assessment() {
                       return (
                         <div
                           key={stage}
-                          className={`relative flex flex-col justify-between rounded-2xl p-5 transition-all ${
+                          className={`relative flex flex-col justify-between rounded-2xl p-5 transition-all last:col-span-2 sm:last:col-span-1 ${
                             isWeakest
                               ? "border-2 border-oxblood bg-card shadow-md ring-2 ring-oxblood/10"
                               : isStrongest

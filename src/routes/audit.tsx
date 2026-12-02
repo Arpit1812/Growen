@@ -283,8 +283,10 @@ const AUDIT_FAQS = [
 
 function Audit() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [calendlyMounted, setCalendlyMounted] = useState(false);
 
   useEffect(() => {
+    setCalendlyMounted(true);
     const scriptId = "calendly-widget-script";
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
     if (!script) {
@@ -297,7 +299,10 @@ function Audit() {
         (window as unknown as { Calendly?: { initInlineWidgets?: () => void } }).Calendly?.initInlineWidgets?.();
       };
     } else {
-      (window as unknown as { Calendly?: { initInlineWidgets?: () => void } }).Calendly?.initInlineWidgets?.();
+      // Wait for mounted div to flush into DOM before initializing Calendly
+      requestAnimationFrame(() => {
+        (window as unknown as { Calendly?: { initInlineWidgets?: () => void } }).Calendly?.initInlineWidgets?.();
+      });
     }
   }, []);
 
@@ -317,7 +322,7 @@ function Audit() {
         {/* ========================================================================= */}
         {/* 1. HERO SECTION (Left: Audit Info & $100 Framing | Right: Calendly)       */}
         {/* ========================================================================= */}
-        <section className="bg-cream-deep px-6 py-8 sm:py-12 lg:py-14">
+        <section className="bg-cream-deep px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
           <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-center lg:gap-14">
             {/* Left Side: Audit Info & $100 Framing */}
             <div className="py-2 lg:py-4">
@@ -366,12 +371,16 @@ function Audit() {
                 </h2>
               </div>
               <div className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm">
-                {/* Calendly inline widget */}
-                <div
-                  className="calendly-inline-widget"
-                  data-url={CALENDLY_URL}
-                  style={{ minWidth: "320px", height: "700px" }}
-                />
+                {/* Calendly inline widget (mounted client-side to prevent SSR hydration mismatch) */}
+                {calendlyMounted ? (
+                  <div
+                    className="calendly-inline-widget w-full"
+                    data-url={CALENDLY_URL}
+                    style={{ minWidth: "280px", width: "100%", height: "700px" }}
+                  />
+                ) : (
+                  <div className="h-[700px] w-full bg-white" aria-hidden="true" />
+                )}
               </div>
             </div>
           </div>

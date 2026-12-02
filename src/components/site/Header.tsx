@@ -38,9 +38,9 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-cream/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-md">
         <div
-          className={`mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 transition-all duration-300 sm:px-6 ${
+          className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 ${
             scrolled ? "h-16" : "h-20 lg:h-24"
           }`}
         >
@@ -75,68 +75,73 @@ export function Header() {
               Free Assessment
             </Link>
           </nav>
-          <Link
-            to="/contact"
-            className="inline-flex h-10 w-auto items-center justify-center rounded-full bg-primary px-4 font-display text-xs font-bold text-primary-foreground shadow-sm transition-all hover:bg-oxblood-soft sm:h-12 sm:w-52 sm:px-6 sm:text-sm"
-          >
-            Book a call
-          </Link>
-          <button
-            type="button"
-            className="ml-2 grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-cream-deep lg:hidden"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-          {mobileMenuOpen && (
-            <nav id="mobile-navigation" className="basis-full border-t border-border py-3 lg:hidden">
-              <ul className="space-y-1">
-                {NAV.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to="/"
-                      hash={item.hash}
-                      className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    to="/audit"
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Audit
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pricing"
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Pricing
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/assessment"
-                    className="block rounded-lg px-3 py-2.5 text-sm font-bold text-oxblood hover:bg-cream-deep"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Free Assessment
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          )}
+          <div className="flex items-center gap-2 lg:contents">
+            <Link
+              to="/contact"
+              className="inline-flex h-10 w-auto items-center justify-center rounded-full bg-primary px-4 font-display text-xs font-bold text-primary-foreground shadow-sm transition-all hover:bg-oxblood-soft sm:h-12 sm:w-52 sm:px-6 sm:text-sm"
+            >
+              Book a call
+            </Link>
+            <button
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-cream-deep lg:hidden"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-navigation"
+            className="mx-auto max-w-7xl border-t border-border bg-cream px-4 py-3 sm:px-6 lg:hidden"
+          >
+            <ul className="space-y-1">
+              {NAV.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to="/"
+                    hash={item.hash}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  to="/audit"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Audit
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/pricing"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-cream-deep"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/assessment"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-bold text-oxblood hover:bg-cream-deep"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Free Assessment
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        )}
       </header>
       <div className="h-20 lg:h-24" aria-hidden="true" />
     </>

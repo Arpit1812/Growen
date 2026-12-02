@@ -250,10 +250,10 @@ function Pricing() {
                   Most popular
                 </span>
               )}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className={`text-xl ${t.popular ? "text-ink-foreground" : ""}`}>{t.name}</h2>
                 <span
-                  className={`eyebrow rounded-full px-3 py-1 ${
+                  className={`eyebrow whitespace-nowrap rounded-full px-3 py-1 text-[10px] sm:text-xs ${
                     t.popular ? "bg-ink-foreground/10 text-ink-foreground" : "bg-muted"
                   }`}
                 >
@@ -410,22 +410,86 @@ function Pricing() {
         <div className="mx-auto max-w-4xl">
           <h2 className="text-4xl">Capability comparison</h2>
           <p className="mt-3 text-muted-foreground">Every division in one clear comparison.</p>
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-card">
-            <div className="min-w-[800px]">
-              <div className="grid grid-cols-[minmax(250px,1fr)_140px_140px_140px] items-center gap-4 border-b border-border bg-muted/40 px-7 py-5">
-                <span className="eyebrow whitespace-nowrap text-muted-foreground">Capability</span><span className="eyebrow whitespace-nowrap text-center">Starter 50%</span><span className="eyebrow whitespace-nowrap text-center">Growth 75%</span><span className="eyebrow whitespace-nowrap text-center">Scale 100%</span>
+          {/* Desktop & Tablet Comparison Table */}
+          <div className="mt-10 hidden overflow-hidden rounded-2xl border border-border bg-card md:block">
+            <div className="w-full">
+              <div className="grid grid-cols-[minmax(180px,1fr)_120px_120px_120px] items-center gap-3 border-b border-border bg-muted/40 px-5 py-5 lg:grid-cols-[minmax(250px,1fr)_140px_140px_140px] lg:gap-4 lg:px-7">
+                <span className="eyebrow whitespace-nowrap text-muted-foreground">Capability</span>
+                <span className="eyebrow whitespace-nowrap text-center">Starter 50%</span>
+                <span className="eyebrow whitespace-nowrap text-center">Growth 75%</span>
+                <span className="eyebrow whitespace-nowrap text-center">Scale 100%</span>
               </div>
               <Accordion type="single" collapsible defaultValue="Foundation & data">
-                {GROUPS.map((g) => <AccordionItem key={g.group} value={g.group} className="border-border">
-                  <AccordionTrigger className="whitespace-nowrap bg-cream-deep/45 px-7 py-5 font-display text-lg font-extrabold hover:no-underline">
-                    <span className="whitespace-nowrap">{polishedAmpersand(g.group)}</span>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-0">
-                    {g.rows.map(([label, s, gr, sc]) => <div key={label} className="grid grid-cols-[minmax(250px,1fr)_140px_140px_140px] items-center gap-4 border-b border-border/60 px-7 py-4 text-sm last:border-b-0"><span>{polishedAmpersand(label)}</span><Mark level={s} /><Mark level={gr} /><Mark level={sc} /></div>)}
-                  </AccordionContent>
-                </AccordionItem>)}
+                {GROUPS.map((g) => (
+                  <AccordionItem key={g.group} value={g.group} className="border-border">
+                    <AccordionTrigger className="whitespace-nowrap bg-cream-deep/45 px-5 py-5 font-display text-lg font-extrabold hover:no-underline lg:px-7">
+                      <span className="whitespace-nowrap">{polishedAmpersand(g.group)}</span>
+                    </AccordionTrigger>
+                    <AccordionContent className="pb-0">
+                      {g.rows.map(([label, s, gr, sc]) => (
+                        <div
+                          key={label}
+                          className="grid grid-cols-[minmax(180px,1fr)_120px_120px_120px] items-center gap-3 border-b border-border/60 px-5 py-4 text-sm last:border-b-0 lg:grid-cols-[minmax(250px,1fr)_140px_140px_140px] lg:gap-4 lg:px-7"
+                        >
+                          <span>{polishedAmpersand(label)}</span>
+                          <Mark level={s} />
+                          <Mark level={gr} />
+                          <Mark level={sc} />
+                        </div>
+                      ))}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
+          </div>
+
+          {/* Mobile Stacked Comparison Cards (all tiers visible without horizontal scroll) */}
+          <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card md:hidden">
+            <Accordion type="single" collapsible defaultValue="Foundation & data">
+              {GROUPS.map((g) => (
+                <AccordionItem key={g.group} value={g.group} className="border-border">
+                  <AccordionTrigger className="bg-cream-deep/45 px-4 py-4 font-display text-base font-extrabold hover:no-underline">
+                    <span>{polishedAmpersand(g.group)}</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="divide-y divide-border/60 pb-0">
+                    {g.rows.map(([label, s, gr, sc]) => (
+                      <div key={label} className="px-4 py-4">
+                        <p className="text-sm font-medium text-foreground">
+                          {polishedAmpersand(label)}
+                        </p>
+                        <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-muted/40 px-2 py-2.5 text-center">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              Starter 50%
+                            </p>
+                            <div className="mt-1">
+                              <Mark level={s} />
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              Growth 75%
+                            </p>
+                            <div className="mt-1">
+                              <Mark level={gr} />
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              Scale 100%
+                            </p>
+                            <div className="mt-1">
+                              <Mark level={sc} />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-6 text-xs text-muted-foreground">

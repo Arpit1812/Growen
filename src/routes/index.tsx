@@ -146,10 +146,57 @@ function StageBoard() {
 
   return (
     <div className="mt-14">
-      {/* Stage rail */}
-      <div className="relative overflow-x-auto pt-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none]">
+      {/* Mobile compact stage rail (no horizontal clipping) */}
+      <div className="md:hidden">
+        <div className="relative">
+          <div className="absolute left-5 right-5 top-5 h-px bg-ink-border" />
+          <div className="relative grid grid-cols-5 gap-1">
+            {STAGES.map((s, i) => {
+              const isActive = active === s.id;
+              const isPast = i <= index;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActive(s.id)}
+                  className="group flex flex-col items-center text-center"
+                >
+                  <span
+                    className={`relative grid h-10 w-10 place-items-center rounded-full border transition-all duration-300 ${
+                      isActive
+                        ? "border-oxblood-soft bg-oxblood-soft text-ink shadow-[0_0_0_4px_rgba(196,119,128,0.22)]"
+                        : isPast
+                          ? "border-oxblood-soft/50 bg-ink text-oxblood-soft"
+                          : "border-ink-border bg-ink text-ink-muted"
+                    }`}
+                  >
+                    <span className="font-display text-[11px] font-extrabold">0{i + 1}</span>
+                    {isActive && (
+                      <span className="absolute -inset-1 animate-ping rounded-full border-2 border-oxblood-soft/80" />
+                    )}
+                  </span>
+                  <span
+                    className={`mt-2.5 font-display text-[10px] font-extrabold tracking-wider transition-colors ${
+                      isActive ? "text-oxblood-soft" : "text-ink-muted"
+                    }`}
+                  >
+                    {s.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mt-5 rounded-xl border border-ink-border/80 bg-ink-foreground/[0.04] px-4 py-3 text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-oxblood-soft">{stage.name}</p>
+          <p className="mt-0.5 text-sm font-medium text-ink-foreground">{stage.subtitle}</p>
+        </div>
+      </div>
+
+      {/* Desktop / Tablet Stage rail */}
+      <div className="relative hidden overflow-x-auto pt-2 pb-2 md:block [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none]">
         <div className="absolute left-0 right-0 top-[1.85rem] h-px bg-ink-border" />
-        <div className="relative grid min-w-[42rem] grid-cols-5">
+        <div className="relative grid grid-cols-5 gap-2">
           {STAGES.map((s, i) => {
             const isActive = active === s.id;
             const isPast = i <= index;
@@ -259,7 +306,7 @@ function BuiltForStrip() {
               <span
                 id={`industry-preview-${index}`}
                 role="tooltip"
-                className={`pointer-events-none absolute top-full z-50 mt-4 whitespace-nowrap rounded-xl border border-ink-border/80 bg-ink px-4 py-2.5 text-[11px] font-medium text-ink-foreground shadow-2xl transition-all duration-200 ease-out sm:text-xs shadow-[0_16px_36px_rgba(0,0,0,0.5)] -translate-y-1.5 opacity-0 group-hover/industry:pointer-events-auto group-hover/industry:translate-y-0 group-hover/industry:opacity-100 group-focus-within/industry:pointer-events-auto group-focus-within/industry:translate-y-0 group-focus-within/industry:opacity-100 ${alignment}`}
+                className={`pointer-events-none absolute top-full z-50 mt-4 max-w-[calc(100vw-3rem)] whitespace-normal md:whitespace-nowrap rounded-xl border border-ink-border/80 bg-ink px-4 py-2.5 text-[11px] font-medium text-ink-foreground shadow-2xl transition-all duration-200 ease-out sm:text-xs shadow-[0_16px_36px_rgba(0,0,0,0.5)] -translate-y-1.5 opacity-0 group-hover/industry:pointer-events-auto group-hover/industry:translate-y-0 group-hover/industry:opacity-100 group-focus-within/industry:pointer-events-auto group-focus-within/industry:translate-y-0 group-focus-within/industry:opacity-100 ${alignment}`}
               >
                 {journey}
               </span>
@@ -282,10 +329,10 @@ function ApproachSection() {
         <span className="voice font-normal">In that order, every time.</span>
       </h2>
       <div className="mt-4 space-y-1.5">
-        <p className="max-w-none text-sm leading-relaxed text-ink-muted sm:text-base sm:whitespace-nowrap">
+        <p className="max-w-none text-sm leading-relaxed text-ink-muted sm:text-base lg:whitespace-nowrap">
           Every engagement follows the same three phases — because guessing is expensive, and shortcuts create fragile systems.
         </p>
-        <p className="text-sm font-bold text-white sm:text-base sm:whitespace-nowrap">
+        <p className="text-sm font-bold text-white sm:text-base lg:whitespace-nowrap">
           We audit first. We build what the audit tells us to. We optimize what we built.
         </p>
       </div>
@@ -678,18 +725,54 @@ function Index() {
           {/* Left-aligned Title & Subtext — matching reference */}
           <div className="max-w-3xl">
             <p className="eyebrow text-xs text-oxblood">The gap</p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] md:whitespace-nowrap">
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:whitespace-nowrap">
               The data arrives.{" "}
               <span className="voice font-normal text-oxblood">The action is missing.</span>
             </h2>
             <p className="mt-3 max-w-none text-sm leading-relaxed text-muted-foreground sm:text-base">
               Four signals your company generated this week. Nobody acted on them. These aren't hypotheticals.{" "}
-              <span className="voice whitespace-nowrap font-normal text-oxblood text-base sm:text-lg">This is a normal Tuesday.</span>
+              <span className="voice sm:whitespace-nowrap font-normal text-oxblood text-base sm:text-lg">This is a normal Tuesday.</span>
             </p>
           </div>
 
-          {/* Horizontal Signal Flow Sequence Table */}
-          <div className="mt-6 overflow-x-auto pb-2 sm:mt-7">
+          {/* Mobile & Tablet Stacked Signal Flow (zero horizontal clipping) */}
+          <div className="mt-6 space-y-3 lg:hidden">
+            {GAP.map((g) => (
+              <div
+                key={g.n}
+                className="rounded-2xl border border-border/80 bg-cream/60 p-5 shadow-sm"
+              >
+                <div className="flex items-baseline gap-2.5 border-b border-border/60 pb-3">
+                  <span className="voice text-xl font-normal leading-none text-oxblood">
+                    {g.n}
+                  </span>
+                  <span className="select-none text-sm font-light leading-none text-border" aria-hidden="true">
+                    |
+                  </span>
+                  <h3 className="font-display text-base font-extrabold leading-snug text-foreground">
+                    {g.title}
+                  </h3>
+                </div>
+                <div className="mt-3.5 space-y-2.5 text-sm leading-snug">
+                  <div className="flex items-start gap-2.5 text-foreground/90">
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-oxblood" aria-hidden="true" />
+                    <span>{g.points[0]}</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-foreground/90">
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-oxblood" aria-hidden="true" />
+                    <span>{g.points[1]}</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 rounded-xl bg-oxblood/10 px-3 py-2.5 font-semibold text-foreground">
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-oxblood" aria-hidden="true" />
+                    <span>{g.points[2]}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Horizontal Signal Flow Sequence Table */}
+          <div className="mt-6 hidden overflow-x-auto pb-2 sm:mt-7 lg:block">
             {/* SVG filter for organic brush-stroke effect — defined once, referenced per row */}
             <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
               <defs>
