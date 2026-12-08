@@ -32,14 +32,20 @@ export function PreFooterClosingBanner() {
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
                   A focused review of your systems, workflows and handoffs, with a clear plan for what to improve.
                 </p>
+                <p className="mt-2 text-xs font-semibold text-oxblood-soft">
+                  <span className="line-through opacity-75">$500</span> $100 (Christmas Offer for the first 5 teams)
+                </p>
               </div>
               <div className="mt-5 pt-2">
                 <Link
                   to="/audit"
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-display text-sm font-bold text-primary-foreground shadow-md transition-all hover:bg-oxblood-soft"
                 >
-                  Get the $100 Audit <ArrowRight className="h-4 w-4" />
+                  Get the 14-Day Audit <ArrowRight className="h-4 w-4" />
                 </Link>
+                <p className="mt-2 text-center text-[11px] font-medium text-ink-muted">
+                  Claim one of the 5 Christmas Audit slots
+                </p>
               </div>
             </div>
 

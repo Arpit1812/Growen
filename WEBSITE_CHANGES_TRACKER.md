@@ -148,3 +148,25 @@ Status key: `Done` = implemented and validated; `In progress` = currently being 
 - [x] **6. "Which Path Is Right For You?" & Footer**
   - [x] Add self-assessment link below the two decision cards: *"Not ready for a full audit? Run our 3-minute self-assessment →"* linking to `/assessment`.
   - [x] Fix footer link styling: change *"Take a Free Assessment today"* from sub-heading style to normal body/link text.
+
+## 11. Christmas Offer & Site-Wide Price/Banner Updates
+- [x] **1. Top Navbar & Site-Wide Banner**
+  - [x] Remove *"Free Assessment"* link from top navbar (desktop & mobile drawer; keep in Footer).
+  - [x] Add clickable *"Christmas Offer"* pill badge next to `Audit` in navbar linking to `/audit`.
+  - [x] Add temporary site-wide clickable top banner on all pages EXCEPT `/audit`: *"Get our 14-Day Revenue Infrastructure Audit for just $100 - Only 5 spots available →"* linking to `/audit`.
+- [x] **2. Home Page Cleanup & Price Sync**
+  - [x] Remove hero sub-line *"14-day diagnostic. Clear gaps. Prioritised blueprint."* underneath main buttons.
+  - [x] Update Home page Audit price mentions from flat `$100` to `<s>$500</s> $100 (Christmas Offer)`.
+- [x] **3. Audit Page (`/audit`) Updates**
+  - [x] Add `/audit`-only Christmas top banner: *"Same rigorous 14-day process. Same deliverables. Now available for just $100 as part of our limited Christmas offer — first 5 companies only."*
+  - [x] Update Hero Price Box to `<s>$500</s> $100 · CHRISTMAS OFFER (5 TEAMS ONLY)` with subtext about $500 standard fee, $100 offer for first 5 qualifying companies booking before Dec 31, 2026, payment after 20-min scoping call, and $100 credit toward implementation subject to agreed terms.
+  - [x] Update Calendly widget section title & purpose copy on `/audit` to *"14-Day Audit — 20-Min Scoping Call"* + scoping purpose description.
+  - [x] Calendly Widget URL Updated: Applied `hide_event_type_details=1` (preserving Growen Rosewood & cream theme params) on [audit.tsx](src/routes/audit.tsx); confirm external Calendly event settings (20-min duration & confirmation copy) on `calendly.com`.
+- [x] **4. Audit Page FAQs (New + Updated)**
+  - [x] Insert FAQ #1 at top: *"What is the Christmas offer?"* with full terms and 7 bullet points.
+  - [x] Update fee FAQ to *"What happens to the Audit fee?"* explaining $500 standard price, $100 Christmas Offer for first 5 qualifying companies, and $100 implementation credit.
+- [x] **5. Cross-Page Price Sync, Pre-Footer Micro-Line & Footer Legal Link**
+  - [x] Pricing page (`/pricing`): Update flat `$100` mentions to `$500` with `Christmas Offer: $100 for the first 5 teams` note.
+  - [x] Assessment page (`/assessment`) & `PreFooterClosingBanner`: Update flat `$100` mentions to `$500` with `Christmas Offer: $100 for the first 5 teams` note.
+  - [x] All Pre-Footer 14-Day Audit buttons (`/`, `/pricing`, `/assessment`, `/audit`, `PreFooterClosingBanner`): Add micro-line directly underneath: *"Claim one of the 5 Christmas Audit slots"*.
+  - [x] Footer (`/src/components/site/Footer.tsx`): Change *"Privacy — GDPR compliant"* to *"Privacy Policy"*.

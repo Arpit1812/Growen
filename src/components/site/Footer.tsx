@@ -98,7 +98,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-ink-foreground/85">
               <li>
                 <Link to="/legal" hash="privacy" className="hover:text-ink-foreground">
-                  Privacy — GDPR compliant
+                  Privacy Policy
                 </Link>
               </li>
               <li>

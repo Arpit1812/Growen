@@ -341,8 +341,13 @@ function Pricing() {
             </p>
             <h2 className="mt-2.5 font-display text-2xl font-extrabold leading-tight text-ink-foreground sm:text-3xl lg:text-4xl">
               Start with a{" "}
-              <span className="voice font-normal text-oxblood-soft">$100 Revenue Audit.</span>
+              <span className="voice font-normal text-oxblood-soft">
+                <span className="line-through opacity-75">$500</span> $100 Revenue Audit.
+              </span>
             </h2>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-oxblood-soft">
+              Christmas Offer: $100 for the first 5 teams
+            </p>
           </div>
 
           <div className="mt-8 border-y border-ink-border py-7 sm:mt-10 sm:py-8">
@@ -367,7 +372,7 @@ function Pricing() {
                   <span>·</span>
                   <span className="flex items-center gap-1.5 text-ink-foreground">
                     <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-                    $100
+                    <span className="line-through opacity-70">$500</span> $100 (Christmas Offer: first 5 teams)
                   </span>
                   <span>·</span>
                   <span className="flex items-center gap-1.5 text-ink-foreground">
@@ -381,13 +386,16 @@ function Pricing() {
                 </div>
               </div>
 
-              <div className="shrink-0 pt-1 lg:pt-0">
+              <div className="shrink-0 pt-1 lg:pt-0 text-center">
                 <Link
                   to="/audit"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-display text-sm font-bold text-primary-foreground shadow-lg transition-all hover:translate-x-0.5 hover:bg-oxblood-soft"
                 >
                   Get the 14 Day Audit <ArrowRight className="h-4 w-4" />
                 </Link>
+                <p className="mt-2 text-xs font-medium text-ink-muted">
+                  Claim one of the 5 Christmas Audit slots
+                </p>
               </div>
             </div>
           </div>
@@ -395,7 +403,7 @@ function Pricing() {
           {/* Closing reassurance banner */}
           <div className="mt-8 text-center sm:mt-10">
             <p className="font-display text-base font-bold text-ink-foreground sm:text-lg">
-              &ldquo;The $100 is credited toward any tier you choose.{" "}
+              &ldquo;Standard fee is <span className="line-through opacity-70">$500</span> — $100 under our Christmas Offer (first 5 teams), credited toward any tier you choose.{" "}
               <span className="voice font-normal text-oxblood-soft">
                 The blueprint and scores are yours either way.
               </span>&rdquo;

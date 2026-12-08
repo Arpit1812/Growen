@@ -26,29 +26,29 @@ import {
 } from "@/components/ui/dialog";
 
 const CALENDLY_URL =
-  "https://calendly.com/hello-growenteam/30min?background_color=f1ece6&text_color=000000&primary_color=8f414d";
+  "https://calendly.com/hello-growenteam/30min?hide_event_type_details=1&background_color=f1ece6&text_color=000000&primary_color=8f414d";
 
 export const Route = createFileRoute("/audit")({
   head: () => ({
     meta: [
-      { title: "14-Day Revenue Infrastructure Audit ($100) — Growen" },
+      { title: "14-Day Revenue Infrastructure Audit ($500 · Christmas Offer: $100) — Growen" },
       {
         name: "description",
         content:
-          "Find where revenue signals get lost — and what to do next. A focused review of your revenue infrastructure, systems, data and workflows.",
+          "Find where revenue signals get lost — and what to do next. Standard fee $500, available for just $100 under our Christmas Offer (first 5 teams only).",
       },
       { property: "og:url", content: "https://www.thegrowen.com/audit" },
-      { property: "og:title", content: "14-Day Revenue Infrastructure Audit ($100) — Growen" },
+      { property: "og:title", content: "14-Day Revenue Infrastructure Audit ($500 · Christmas Offer: $100) — Growen" },
       {
         property: "og:description",
         content:
-          "Find where revenue signals get lost — and what to do next. $100 audit, 100% credited toward implementation.",
+          "Find where revenue signals get lost — and what to do next. $100 Christmas Offer (standard $500), 100% credited toward implementation.",
       },
-      { name: "twitter:title", content: "14-Day Revenue Infrastructure Audit ($100) — Growen" },
+      { name: "twitter:title", content: "14-Day Revenue Infrastructure Audit ($500 · Christmas Offer: $100) — Growen" },
       {
         name: "twitter:description",
         content:
-          "Find where revenue signals get lost — and what to do next. $100 audit, 100% credited toward implementation.",
+          "Find where revenue signals get lost — and what to do next. $100 Christmas Offer (standard $500), 100% credited toward implementation.",
       },
     ],
     links: [
@@ -243,7 +243,28 @@ const AUDIT_PROCESS_STEPS = [
   },
 ];
 
-const AUDIT_FAQS = [
+type AuditFaq = {
+  question: string;
+  answer: string;
+  answerSecond?: string;
+  bullets?: string[];
+};
+
+const AUDIT_FAQS: AuditFaq[] = [
+  {
+    question: "What is the Christmas offer?",
+    answer:
+      "You get the exact same 14-day Audit, findings and blueprint. The only difference is the discounted price and limited availability.",
+    bullets: [
+      "Available to the first 5 qualifying companies.",
+      "One discounted Audit per company.",
+      "$100 payable after the scoping call and acceptance of the agreed scope.",
+      "The 14-day period begins once payment is received and the agreed prerequisites and access are provided.",
+      "The Audit is diagnostic. Implementation is not included.",
+      "The $100 implementation credit is subject to the terms agreed at purchase.",
+      "The offer is valid until December 31, 2026, or until all 5 slots are filled, whichever comes first.",
+    ],
+  },
   {
     question: "Who is the 14-Day Revenue Audit for?",
     answer:
@@ -265,8 +286,10 @@ const AUDIT_FAQS = [
       "No. We only need view-only access to the systems relevant to the investigation. We'll agree on the required access before the Audit begins. We never touch production code or live customer workflows.",
   },
   {
-    question: "What happens to the $100 Audit fee?",
+    question: "What happens to the Audit fee?",
     answer:
+      "The standard price of our 14-Day Revenue Infrastructure Audit is $500. For our limited Christmas Offer, the Audit is available for just $100 to the first 5 qualifying companies.",
+    answerSecond:
       "The $100 covers the Audit and confirms executive commitment. If you proceed with implementation through Growen, the full $100 is credited toward your project. If you decide not to proceed, you keep the findings, blueprint and roadmap.",
   },
   {
@@ -319,12 +342,18 @@ function Audit() {
     <div className="min-h-screen bg-cream">
       <Header />
       <main>
+        {/* Audit-Only Christmas Top Banner */}
+        <div className="border-b border-ink-border bg-ink px-4 py-3 text-center text-xs font-medium leading-relaxed text-ink-foreground sm:px-6 sm:text-sm">
+          Same rigorous 14-day process. Same deliverables. Now available for just{" "}
+          <strong className="font-bold text-oxblood-soft">$100</strong> as part of our limited Christmas offer — first 5 companies only.
+        </div>
+
         {/* ========================================================================= */}
-        {/* 1. HERO SECTION (Left: Audit Info & $100 Framing | Right: Calendly)       */}
+        {/* 1. HERO SECTION (Left: Audit Info & Offer Framing | Right: Calendly)     */}
         {/* ========================================================================= */}
         <section className="bg-cream-deep px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
           <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-center lg:gap-14">
-            {/* Left Side: Audit Info & $100 Framing */}
+            {/* Left Side: Audit Info & Offer Framing */}
             <div className="py-2 lg:py-4">
               <p className="eyebrow text-oxblood">14-DAY REVENUE INFRASTRUCTURE AUDIT</p>
               <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] text-foreground sm:text-5xl lg:text-[3.25rem]">
@@ -346,16 +375,24 @@ function Audit() {
                 ))}
               </ul>
 
-              {/* $100 Framing Block */}
+              {/* Christmas Offer Price Box */}
               <div className="mt-8 rounded-2xl border border-oxblood/25 bg-oxblood/[0.05] p-5 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">$100</span>
-                  <span className="rounded-full bg-oxblood/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-oxblood">
-                    14-Day Audit
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-display text-xl font-bold text-muted-foreground line-through sm:text-2xl">
+                    $500
+                  </span>
+                  <span className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                    $100
+                  </span>
+                  <span className="rounded-full bg-oxblood px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-foreground">
+                    CHRISTMAS OFFER (5 TEAMS ONLY)
                   </span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
-                  Paid only after the scoping call, and <strong>100% credited</strong> if you build with Growen.
+                <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
+                  Standard Audit fee is $500. Get it for just $100 as part of our limited Christmas Offer. Available to 5 qualifying companies booking before December 31, 2026.
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Pay only after your 20-minute scoping call. The full $100 will be credited towards your Growen implementation project, subject to the agreed terms.
                 </p>
               </div>
             </div>
@@ -367,8 +404,11 @@ function Audit() {
                   STEP 1: 20-MIN SCOPING CALL · NO PAYMENT TODAY
                 </span>
                 <h2 className="mt-2 font-display text-xl sm:text-2xl font-extrabold text-foreground">
-                  20-Min Audit Scoping Call
+                  14-Day Audit — 20-Min Scoping Call
                 </h2>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Understand your business, systems and challenges, assess whether it qualifies for the Audit, and agree on the scope.
+                </p>
               </div>
               <div className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm">
                 {/* Calendly inline widget (mounted client-side to prevent SSR hydration mismatch) */}
@@ -468,7 +508,7 @@ function Audit() {
                     100% Credited Toward Implementation
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    If you move forward with Growen implementation, the full $100 is credited toward your project.
+                    Standard fee is $500 — $100 under our Christmas Offer for the first 5 teams. If you move forward with Growen implementation, the full $100 is credited toward your project.
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     If you don't, the audit, findings and blueprint are still yours.
@@ -539,8 +579,16 @@ function Audit() {
                   <AccordionTrigger className="py-4 text-left font-display text-base font-bold text-foreground hover:no-underline hover:text-oxblood sm:text-lg">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {faq.answer}
+                  <AccordionContent className="space-y-3 pb-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p>{faq.answer}</p>
+                    {faq.answerSecond && <p>{faq.answerSecond}</p>}
+                    {faq.bullets && (
+                      <ul className="list-disc space-y-1.5 pl-5">
+                        {faq.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -581,9 +629,12 @@ function Audit() {
                         <Calendar className="h-4 w-4" /> Get the 14-Day Audit
                       </button>
                     </DialogTrigger>
+                    <p className="mt-2.5 text-xs font-medium text-muted-foreground">
+                      Claim one of the 5 Christmas Audit slots
+                    </p>
                     <DialogContent className="w-[calc(100vw-2rem)] max-w-4xl border-border bg-cream p-4 sm:p-6">
                       <DialogTitle className="pr-8 font-display text-xl font-bold text-foreground">
-                        Book a 20-Min Audit Scoping Call
+                        14-Day Audit — 20-Min Scoping Call
                       </DialogTitle>
                       <DialogDescription className="sr-only">
                         Choose a time to discuss the 14-Day Revenue Infrastructure Audit.

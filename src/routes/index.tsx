@@ -386,9 +386,11 @@ function WhichPathSection() {
           {/* Path 2 */}
           <div className="group flex flex-col rounded-[1.75rem] bg-ink p-6 text-ink-foreground shadow-[0_18px_32px_rgb(30_25_24_/_16%)] transition-colors sm:p-7">
             <div className="max-w-2xl">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <span className="eyebrow text-xs text-ink-foreground/70">02 / Diagnostic audit</span>
-                <span className="shrink-0 rounded-full border border-ink-foreground/40 px-3 py-1 text-xs text-ink-foreground/90">14-day, $100 audit</span>
+                <span className="shrink-0 rounded-full border border-ink-foreground/40 px-3 py-1 text-xs text-ink-foreground/90">
+                  <span className="line-through opacity-70">$500</span> $100 (Christmas Offer)
+                </span>
               </div>
               <h3 className="mt-7 font-display text-2xl font-extrabold leading-tight text-ink-foreground sm:text-3xl">
                 I want Growen to find the gaps.
@@ -404,6 +406,9 @@ function WhichPathSection() {
               >
                 Get the 14-Day Audit <ArrowRight className="h-4 w-4" />
               </Link>
+              <p className="mt-2.5 text-center text-xs font-medium text-ink-muted">
+                Claim one of the 5 Christmas Audit slots
+              </p>
             </div>
           </div>
         </div>
@@ -529,7 +534,6 @@ function Index() {
                   <p className="mt-2 text-center text-xs text-ink-muted">14-day diagnostic</p>
                 </div>
               </div>
-              <p className="text-sm text-ink-muted">14-day diagnostic. Clear gaps. Prioritised blueprint.</p>
               <Link to="/" hash="how-it-works" className="text-sm underline underline-offset-4 text-ink-foreground/80">
                 See How It Works ↓
               </Link>

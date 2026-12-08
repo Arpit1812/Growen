@@ -134,8 +134,8 @@ const FAQ_ITEMS = [
     answer: "You'll receive a result showing your primary area of concern, why it matters and a recommended first action. You can then decide whether you want to explore it further with Growen.",
   },
   {
-    question: "What's the difference between the Free Assessment and the $100 Audit?",
-    answer: "The assessment is a quick, directional evaluation based on your answers. The Audit is a paid and detailed investigation of your actual revenue systems, workflows and handoffs, followed by a prioritized blueprint.",
+    question: "What's the difference between the Free Assessment and the Audit?",
+    answer: "The assessment is a quick, directional evaluation based on your answers. The 14-Day Audit is a paid, detailed investigation of your actual revenue systems, workflows and handoffs, followed by a prioritized blueprint. Standard price is $500 (Christmas Offer: $100 for the first 5 teams).",
   },
 ];
 
@@ -573,7 +573,7 @@ function Assessment() {
                 </div>
 
                 <div className="mt-10 rounded-xl border border-border/80 bg-cream-deep/50 p-4 text-center text-xs font-medium text-muted-foreground">
-                  This is a self-reported snapshot. The $100 Audit verifies it against your actual systems.
+                  This is a self-reported snapshot. The <span className="line-through opacity-75">$500</span> Audit (Christmas Offer: $100 for the first 5 teams) verifies it against your actual systems.
                 </div>
               </div>
             </section>
@@ -1093,7 +1093,7 @@ function Assessment() {
                     to="/audit"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-oxblood"
                   >
-                    Want our engineers to verify these numbers inside your live CRM and product database? Book a 14-Day Revenue Audit ($100) →
+                    Want our engineers to verify these numbers inside your live CRM and product database? Book a 14-Day Revenue Audit ($500 · Christmas Offer: $100 for the first 5 teams) →
                   </Link>
                 </div>
 
@@ -1109,7 +1109,7 @@ function Assessment() {
                         Your assessment provides an initial view based on your answers. Growen's 14-Day Revenue Audit takes the next step by examining your actual systems, workflows and handoffs to identify what needs attention.
                       </p>
                       <p className="mt-3 text-xs font-bold text-oxblood">
-                        $100 · 14-Day Audit (The full Audit fee is credited toward implementation if you proceed with Growen.)
+                        <span className="line-through opacity-75">$500</span> $100 · 14-Day Audit (Christmas Offer: $100 for the first 5 teams — credited toward implementation if you proceed with Growen.)
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
@@ -1119,6 +1119,9 @@ function Assessment() {
                       >
                         Explore the 14-Day Audit <ArrowRight className="h-4 w-4" />
                       </Link>
+                      <span className="text-[11px] font-semibold text-oxblood">
+                        Claim one of the 5 Christmas Audit slots
+                      </span>
                       <span className="text-[11px] text-muted-foreground">
                         (No obligation. Your assessment report is yours to keep.)
                       </span>
