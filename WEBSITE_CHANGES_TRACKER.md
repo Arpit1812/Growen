@@ -170,3 +170,17 @@ Status key: `Done` = implemented and validated; `In progress` = currently being 
   - [x] Assessment page (`/assessment`) & `PreFooterClosingBanner`: Update flat `$100` mentions to `$500` with `Christmas Offer: $100 for the first 5 teams` note.
   - [x] All Pre-Footer 14-Day Audit buttons (`/`, `/pricing`, `/assessment`, `/audit`, `PreFooterClosingBanner`): Add micro-line directly underneath: *"Claim one of the 5 Christmas Audit slots"*.
   - [x] Footer (`/src/components/site/Footer.tsx`): Change *"Privacy — GDPR compliant"* to *"Privacy Policy"*.
+
+## 12. About Page & Full Privacy Policy / Terms Updates
+- [x] **1. About Page (`/about`)**
+  - [x] Created [about.tsx](src/routes/about.tsx) with full copy across Hero (*"Growth doesn't happen by accident. Engineer it."*), *What we do*, *Our point of view* (4 cards), *How we work* (3 phases), *Who we work with*, *What we're building toward*, and closing CTAs (*Book an Implementation Call* -> `/contact`, *Explore the 14-Day Revenue Infrastructure Audit* -> `/audit` with Christmas slot micro-line).
+  - [x] Updated Footer *About* link to route directly to `/about`.
+  - [x] Added `/about` and `/assessment` entries to [sitemap.xml](public/sitemap.xml).
+- [x] **2. Privacy Policy & Terms (`/legal`)**
+  - [x] Updated [legal.tsx](src/routes/legal.tsx) with the full 16-section Privacy Policy and 21-section Terms & Conditions (including Vasudev Toshniwal / `vasudev@thegrowen.com`, `https://www.thegrowen.com`, `09 December 2026`, `December 31, 2026` Christmas Audit offer terms, and jump links).
+  - [x] Corporate Entity & Jurisdiction Details Added: `ALERIX PRIVATE LIMITED`, `India` / `Delhi, India`, `H NO B-5/68-OLD B-65 WEST SADAT PUR EXTN DELHI 110094`. Only `[insert minimum project value, credit expiry period and other eligibility conditions]` remains in Section 5 if custom implementation-credit thresholds are needed.
+
+## 13. Logo & Social Preview Metadata
+- [x] Replaced default Lovable heart `public/favicon.ico` with Growen multi-size emblem ICO (`16px`–`256px`).
+- [x] Generated `public/logo.png` (`512x512`), `public/logo.svg`, `public/apple-touch-icon.png` (`180x180`), and `public/og-image.png` (`1200x630` link-preview card with Growen logo lockup).
+- [x] Wired `og:image`, `og:image:width`/`height`/`alt`, `og:logo`, `twitter:image`, `apple-touch-icon`, `icon` links, and Schema.org `Organization.logo` / `image` metadata in [__root.tsx](src/routes/__root.tsx).

@@ -84,7 +84,7 @@ export function Footer() {
             <h3 className="eyebrow text-ink-muted">Company</h3>
             <ul className="mt-5 space-y-3 text-sm text-ink-foreground/85">
               <li>
-                <Link to="/" hash="about" className="hover:text-ink-foreground">
+                <Link to="/about" className="hover:text-ink-foreground">
                   About
                 </Link>
               </li>

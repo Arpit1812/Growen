@@ -28,6 +28,22 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- About -->
+  <url>
+    <loc>https://www.thegrowen.com/about</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Free Assessment -->
+  <url>
+    <loc>https://www.thegrowen.com/assessment</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Contact -->
   <url>
     <loc>https://www.thegrowen.com/contact</loc>

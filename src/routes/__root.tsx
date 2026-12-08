@@ -89,10 +89,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Growen" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: "https://www.thegrowen.com/og-image.png" },
+      { property: "og:image:secure_url", content: "https://www.thegrowen.com/og-image.png" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Growen — Revenue Signal Infrastructure" },
+      { property: "og:logo", content: "https://www.thegrowen.com/logo.png" },
       // Twitter / X card defaults
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@thegrowen" },
       { name: "twitter:creator", content: "@thegrowen" },
+      { name: "twitter:image", content: "https://www.thegrowen.com/og-image.png" },
+      { name: "twitter:image:alt", content: "Growen — Revenue Signal Infrastructure" },
       // Indexing
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" },
     ],
@@ -104,7 +113,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/logo.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/logo.png", type: "image/png", sizes: "512x512" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
     scripts: [
       {
@@ -114,7 +126,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Organization",
           name: "Growen",
           url: "https://www.thegrowen.com",
-          logo: "https://www.thegrowen.com/favicon.ico",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://www.thegrowen.com/logo.png",
+            width: 512,
+            height: 512,
+          },
+          image: "https://www.thegrowen.com/og-image.png",
           email: "support@thegrowen.com",
           sameAs: [
             "https://www.linkedin.com/company/growenteam/posts/?feedView=all",
