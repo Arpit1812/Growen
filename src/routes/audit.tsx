@@ -6,7 +6,9 @@ import {
   Calendar,
   Check,
   Clock,
+  Snowflake,
   Sparkles,
+  Star,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -343,19 +345,35 @@ function Audit() {
       <Header />
       <main>
         {/* Audit-Only Christmas Top Banner */}
-        <div className="border-b border-ink-border bg-ink px-4 py-3 text-center text-xs font-medium leading-relaxed text-ink-foreground sm:px-6 sm:text-sm">
-          Same rigorous 14-day process. Same deliverables. Now available for just{" "}
-          <strong className="font-bold text-oxblood-soft">$100</strong> as part of our limited Christmas offer — first 5 companies only.
+        <div className="relative overflow-hidden border-b border-[#C9A45C]/35 bg-[#1E3A2F] px-4 py-3 text-center text-xs font-medium leading-relaxed text-[#F1ECE6] sm:px-6 sm:text-sm">
+          <div className="mx-auto flex max-w-5xl items-center justify-center gap-2">
+            <Snowflake className="hidden h-3.5 w-3.5 shrink-0 text-[#D9B66C] sm:inline" aria-hidden="true" />
+            <span>
+              Same rigorous 14-day process. Same deliverables. Now available for just{" "}
+              <strong className="font-bold text-[#E8C984]">$100</strong> as part of our limited{" "}
+              <span className="text-[#E8C984]">Christmas offer</span> — first 5 companies only.
+            </span>
+            <Star className="hidden h-3 w-3 shrink-0 text-[#D9B66C]/80 sm:inline" aria-hidden="true" />
+          </div>
         </div>
 
         {/* ========================================================================= */}
         {/* 1. HERO SECTION (Left: Audit Info & Offer Framing | Right: Calendly)     */}
         {/* ========================================================================= */}
-        <section className="bg-cream-deep px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
-          <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-center lg:gap-14">
+        <section className="relative overflow-hidden bg-cream-deep px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
+          {/* Subtle Christmas Watermarks */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+            <Snowflake className="absolute -left-6 top-8 h-32 w-32 rotate-12 text-[#1E3A2F]/[0.055]" strokeWidth={1.25} />
+            <Star className="absolute left-[42%] top-10 h-7 w-7 rotate-12 text-[#B8924A]/[0.14]" strokeWidth={1.5} />
+            <Snowflake className="absolute bottom-12 left-[36%] h-20 w-20 -rotate-12 text-[#B8924A]/[0.085]" strokeWidth={1.25} />
+            <Snowflake className="absolute -right-8 bottom-8 h-36 w-36 -rotate-12 text-[#1E3A2F]/[0.05]" strokeWidth={1.25} />
+            <Star className="absolute right-[10%] top-12 h-8 w-8 -rotate-6 text-[#B8924A]/[0.12]" strokeWidth={1.5} />
+          </div>
+
+          <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-center lg:gap-14">
             {/* Left Side: Audit Info & Offer Framing */}
             <div className="py-2 lg:py-4">
-              <p className="eyebrow text-oxblood">14-DAY REVENUE INFRASTRUCTURE AUDIT</p>
+              <p className="eyebrow text-[#1E3A2F]">14-DAY REVENUE INFRASTRUCTURE AUDIT</p>
               <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] text-foreground sm:text-5xl lg:text-[3.25rem]">
                 Find where revenue signals get lost —{" "}
                 <span className="voice font-normal text-oxblood">
@@ -369,38 +387,47 @@ function Audit() {
               <ul className="mt-8 space-y-3.5">
                 {AUDIT_POINTS.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-foreground sm:text-base">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-oxblood" aria-hidden="true" />
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#1E3A2F]" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
 
               {/* Christmas Offer Price Box */}
-              <div className="mt-8 rounded-2xl border border-oxblood/25 bg-oxblood/[0.05] p-5 sm:p-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-display text-xl font-bold text-muted-foreground line-through sm:text-2xl">
-                    $500
-                  </span>
-                  <span className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-                    $100
-                  </span>
-                  <span className="rounded-full bg-oxblood px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-foreground">
-                    CHRISTMAS OFFER (5 TEAMS ONLY)
-                  </span>
+              <div className="relative mt-8 overflow-hidden rounded-2xl border border-[#C9A45C]/50 bg-gradient-to-br from-[#1E3A2F]/[0.06] via-card/65 to-[#C9A45C]/[0.10] p-5 shadow-sm sm:p-6">
+                <Snowflake
+                  className="pointer-events-none absolute -bottom-4 -right-4 h-24 w-24 rotate-12 text-[#B8924A]/[0.10]"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-display text-xl font-bold text-muted-foreground line-through sm:text-2xl">
+                      $500
+                    </span>
+                    <span className="font-display text-2xl font-extrabold text-[#1E3A2F] sm:text-3xl">
+                      $100
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#1E3A2F] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#F1ECE6]">
+                      <Snowflake className="h-3 w-3 text-[#E8C984]" aria-hidden="true" />
+                      CHRISTMAS OFFER (5 TEAMS ONLY)
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
+                    Standard Audit fee is $500. Get it for just $100 as part of our limited Christmas Offer. Available to 5 qualifying companies booking before December 31, 2026.
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    Pay only after your 20-minute scoping call. The full $100 will be credited towards your Growen implementation project, subject to the agreed terms.
+                  </p>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
-                  Standard Audit fee is $500. Get it for just $100 as part of our limited Christmas Offer. Available to 5 qualifying companies booking before December 31, 2026.
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  Pay only after your 20-minute scoping call. The full $100 will be credited towards your Growen implementation project, subject to the agreed terms.
-                </p>
               </div>
             </div>
 
             {/* Right Side: Calendly Widget & Step Tag */}
             <div id="hero-calendly" className="min-w-0">
               <div className="mb-3">
-                <span className="inline-block rounded-full border border-oxblood/30 bg-oxblood/10 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-oxblood">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#1E3A2F]/10 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-[#1E3A2F]">
+                  <Star className="h-3 w-3 text-[#B8924A]" aria-hidden="true" />
                   STEP 1: 20-MIN SCOPING CALL · NO PAYMENT TODAY
                 </span>
                 <h2 className="mt-2 font-display text-xl sm:text-2xl font-extrabold text-foreground">
@@ -410,7 +437,7 @@ function Audit() {
                   Understand your business, systems and challenges, assess whether it qualifies for the Audit, and agree on the scope.
                 </p>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-white shadow-sm">
                 {/* Calendly inline widget (mounted client-side to prevent SSR hydration mismatch) */}
                 {calendlyMounted ? (
                   <div
@@ -471,8 +498,12 @@ function Audit() {
         {/* ========================================================================= */}
         {/* 3. WHAT YOU'LL GET (5 Deliverables & The Credit)                          */}
         {/* ========================================================================= */}
-        <section className="section-dark px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
+        <section className="section-dark relative overflow-hidden px-6 py-20 sm:py-24">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+            <Snowflake className="absolute right-8 top-10 h-32 w-32 rotate-12 text-[#C9A45C]/[0.05]" strokeWidth={1.25} />
+            <Star className="absolute left-12 bottom-16 h-12 w-12 -rotate-12 text-[#C9A45C]/[0.06]" strokeWidth={1.25} />
+          </div>
+          <div className="relative z-10 mx-auto max-w-7xl">
             <p className="eyebrow text-oxblood-soft">What You'll Get</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold text-ink-foreground sm:text-4xl lg:text-5xl">
               Concrete architectural assets,{" "}
@@ -501,9 +532,14 @@ function Audit() {
               ))}
 
               {/* The Credit Card */}
-              <div className="flex flex-col justify-between rounded-2xl border border-oxblood-soft/40 bg-oxblood/20 p-7">
-                <div>
-                  <p className="eyebrow text-xs text-oxblood-soft">THE CREDIT</p>
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-gradient-to-br from-[#1E3A2F]/60 to-oxblood/25 p-7">
+                <Star
+                  className="pointer-events-none absolute -bottom-3 -right-3 h-20 w-20 rotate-12 text-[#C9A45C]/[0.10]"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <p className="eyebrow text-xs text-[#E8C984]">THE CREDIT</p>
                   <h3 className="mt-3 font-display text-xl font-bold text-ink-foreground">
                     100% Credited Toward Implementation
                   </h3>
@@ -605,10 +641,16 @@ function Audit() {
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-6 md:grid-cols-2">
               {/* Option A: Primary Audit CTA */}
-              <div className="interactive-lift flex flex-col justify-between rounded-3xl border border-border bg-card p-8 sm:p-10 shadow-sm">
-                <div>
-                  <span className="rounded-full bg-oxblood/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-oxblood">
-                    Option A · Direct Audit
+              <div className="interactive-lift relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C9A45C]/45 bg-card p-8 shadow-sm sm:p-10">
+                <Snowflake
+                  className="pointer-events-none absolute -bottom-6 -right-6 h-28 w-28 rotate-12 text-[#1E3A2F]/[0.055]"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/40 bg-[#1E3A2F]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A2F]">
+                    <Snowflake className="h-3 w-3 text-[#B8924A]" aria-hidden="true" />
+                    Option A · Christmas Offer
                   </span>
                   <h3 className="mt-4 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
                     Ready to find where your revenue signals stall?
@@ -618,7 +660,7 @@ function Audit() {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4">
+                <div className="relative z-10 mt-8 pt-4">
                   <Dialog open={isPopupOpen} onOpenChange={setIsPopupOpen}>
                     <DialogTrigger asChild>
                       <button

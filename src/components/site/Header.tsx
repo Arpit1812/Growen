@@ -32,27 +32,27 @@ export function Header() {
   const isAuditPage = pathname === "/audit" || pathname === "/audit/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? "shadow-sm" : ""
+      }`}
+    >
       {!isAuditPage && (
         <Link
           to="/audit"
           className="block w-full bg-oxblood px-4 py-2.5 text-center text-xs font-semibold leading-snug text-primary-foreground transition-colors hover:bg-oxblood-soft sm:text-sm"
         >
-          Get our 14-Day Revenue Infrastructure Audit for just $100 - Only 5 spots available →
+          <span className="font-bold text-[#F3D792]">Christmas Offer:</span> Get our 14-Day Revenue Infrastructure Audit for just $100 - Only 5 spots available →
         </Link>
       )}
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 ${
-          scrolled ? "h-16" : "h-20 lg:h-24"
-        }`}
-      >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-7 lg:flex">
           {NAV.map((item) => (
@@ -60,7 +60,7 @@ export function Header() {
               key={item.label}
               to="/"
               hash={item.hash}
-              className={`font-medium text-black transition-colors hover:text-foreground ${scrolled ? "text-base" : "text-lg"}`}
+              className="text-base font-medium text-black transition-colors hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -68,7 +68,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               to="/audit"
-              className={`font-medium text-black transition-colors hover:text-foreground ${scrolled ? "text-base" : "text-lg"}`}
+              className="text-base font-medium text-black transition-colors hover:text-foreground"
             >
               Audit
             </Link>
@@ -81,7 +81,7 @@ export function Header() {
           </div>
           <Link
             to="/pricing"
-            className={`font-medium text-black transition-colors hover:text-foreground ${scrolled ? "text-base" : "text-lg"}`}
+            className="text-base font-medium text-black transition-colors hover:text-foreground"
           >
             Pricing
           </Link>

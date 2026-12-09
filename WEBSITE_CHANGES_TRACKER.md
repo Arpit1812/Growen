@@ -184,3 +184,12 @@ Status key: `Done` = implemented and validated; `In progress` = currently being 
 - [x] Replaced default Lovable heart `public/favicon.ico` with Growen multi-size emblem ICO (`16px`–`256px`).
 - [x] Generated `public/logo.png` (`512x512`), `public/logo.svg`, `public/apple-touch-icon.png` (`180x180`), and `public/og-image.png` (`1200x630` link-preview card with Growen logo lockup).
 - [x] Wired `og:image`, `og:image:width`/`height`/`alt`, `og:logo`, `twitter:image`, `apple-touch-icon`, `icon` links, and Schema.org `Organization.logo` / `image` metadata in [__root.tsx](src/routes/__root.tsx).
+
+## 14. Revenue Audit Form Overhaul (`/contact`)
+- [x] Updated left hero panel with *"LET'S FIND YOUR NEXT REVENUE LEVER."* and Revenue Audit copy.
+- [x] Implemented Screen 1 (Universal): Name, Title, Company Name, Product/Website, Work Email, interactive 5-step Range Slider (`Unsure` → `Strong Systems, with Gaps`), and ARR options (`$<500k` → `$20M+`).
+- [x] Implemented dynamic Screen 2 (Qualified) with ARR-branched qualification questions (`Branch A` through `Branch E`), including `$20M+` focus notice, mandatory Q1, optional Q2, optional open-text Q3 with branch-specific placeholders, inline validation, and confirmation view.
+
+## 15. Seasonal Christmas Visual Polish & Banner Prefix
+- [x] Added `"Christmas Offer:"` prefix in the site-wide top banner ([Header.tsx](src/components/site/Header.tsx)).
+- [x] Added subtle pine-green (`#1E3A2F`) and muted-gold (`#C9A45C` / `#E8C984`) Christmas accents plus low-opacity `Snowflake` and `Star` watermark icons across the Audit banner, hero price box, Calendly framing, credit card, and pre-footer in [audit.tsx](src/routes/audit.tsx).
