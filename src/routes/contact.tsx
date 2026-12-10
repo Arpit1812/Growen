@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -219,7 +219,6 @@ const BRANCHES: Record<ArrKey, BranchConfig> = {
 };
 
 function Contact() {
-  const [screen, setScreen] = useState<1 | 2>(1);
   const [submitted, setSubmitted] = useState(false);
   const [data, setData] = useState<Record<string, string>>({});
   const [systemIndex, setSystemIndex] = useState<number>(0);
@@ -239,10 +238,13 @@ function Contact() {
       }
       return next;
     });
-    if (errors[key]) {
+    if (errors[key] || (key === "arr" && errors.branch_q1)) {
       setErrors((current) => {
         const next = { ...current };
         delete next[key];
+        if (key === "arr") {
+          delete next.branch_q1;
+        }
         return next;
       });
     }
@@ -286,7 +288,8 @@ function Contact() {
     </label>
   );
 
-  const validateScreen1 = (): boolean => {
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
     const nextErrors: Record<string, string> = {};
     if (!String(data.full_name || "").trim()) {
       nextErrors.full_name = "Please enter your name.";
@@ -319,59 +322,31 @@ function Contact() {
 
     if (!selectedArr) {
       nextErrors.arr = "Please select your annual recurring revenue.";
-    }
-
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
-      toast.error("Please review the highlighted fields.");
-      return false;
-    }
-    return true;
-  };
-
-  const goToScreen2 = () => {
-    if (!validateScreen1()) return;
-    setErrors({});
-    setScreen(2);
-    scrollFormTop();
-  };
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (screen === 1) {
-      goToScreen2();
-      return;
-    }
-
-    const nextErrors: Record<string, string> = {};
-    if (!data.branch_q1) {
+    } else if (!data.branch_q1) {
       nextErrors.branch_q1 = "Please select your biggest outcome for this call.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      toast.error("Please select a response for the required question.");
+      toast.error("Please review the highlighted fields.");
       return;
     }
 
     console.info("Revenue Audit request", {
-      screen1: {
-        full_name: data.full_name,
-        title: data.title || "",
-        company_name: data.company_name,
-        product_url: data.product_url,
-        work_email: data.work_email,
-        current_revenue_systems: SYSTEM_DESCRIPTIONS[systemIndex],
-        arr: selectedArr,
-      },
-      screen2: {
-        branch: branch?.title,
-        q1_outcome: data.branch_q1,
-        q2_context: data.branch_q2 || "",
-        q3_open_text: data.branch_q3 || "",
-      },
+      full_name: data.full_name,
+      title: data.title || "",
+      company_name: data.company_name,
+      product_url: data.product_url,
+      work_email: data.work_email,
+      current_revenue_systems: SYSTEM_DESCRIPTIONS[systemIndex],
+      arr: selectedArr,
+      branch: branch?.title,
+      q1_outcome: data.branch_q1,
+      q2_context: data.branch_q2 || "",
+      q3_open_text: data.branch_q3 || "",
     });
     setSubmitted(true);
+    scrollFormTop();
     toast.success("Request received — we'll respond within 2 business days.");
   };
 
@@ -445,10 +420,7 @@ function Contact() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setScreen(1);
-                    }}
+                    onClick={() => setSubmitted(false)}
                     className="rounded-full border border-border bg-cream px-6 py-3 font-display text-sm font-bold text-foreground transition-colors hover:border-oxblood/40"
                   >
                     Edit submission
@@ -457,40 +429,18 @@ function Contact() {
               </div>
             ) : (
               <form noValidate onSubmit={submit} className="space-y-7">
-                {/* Step Progress Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-5">
-                  <div>
-                    <p className="eyebrow text-oxblood">
-                      {screen === 1 ? "Screen 1 — Universal" : "Screen 2 — Qualified"}
-                    </p>
-                    <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-                      {screen === 1
-                        ? "Let's see what's happening inside your system."
-                        : branch?.title}
-                    </h2>
-                    {screen === 1 ? (
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Start with a few quick details. We&apos;ll tell you whether a deeper audit is
-                        worth doing.
-                      </p>
-                    ) : (
-                      branch?.focus && (
-                        <p className="mt-1.5 text-sm font-semibold text-oxblood">
-                          Focus: {branch.focus}
-                        </p>
-                      )
-                    )}
-                  </div>
-                  <span className="rounded-full border border-border bg-card px-3 py-1 font-display text-xs font-bold text-muted-foreground">
-                    Step {screen} of 2
-                  </span>
+                <div className="border-b border-border/70 pb-5">
+                  <p className="eyebrow text-oxblood">Revenue Audit</p>
+                  <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+                    Let&apos;s see what&apos;s happening inside your system.
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Start with a few quick details. We&apos;ll tell you whether a deeper audit is
+                    worth doing.
+                  </p>
                 </div>
 
-                {/* ========================================================= */}
-                {/* SCREEN 1 — UNIVERSAL                                      */}
-                {/* ========================================================= */}
-                {screen === 1 && (
-                  <div className="space-y-6">
+                <div className="space-y-6">
                     <div className="grid gap-5 sm:grid-cols-2">
                       {field("full_name", "Name", true)}
                       {field("title", "Title")}
@@ -589,23 +539,22 @@ function Contact() {
                         <p className="mt-2 text-xs font-medium text-red-700">{errors.arr}</p>
                       )}
                     </fieldset>
+                </div>
 
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-display text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-oxblood-soft"
-                      >
-                        Continue <ArrowRight className="h-4 w-4" />
-                      </button>
+                {/* ========================================================= */}
+                {/* INLINE ARR-QUALIFIED QUESTIONS                            */}
+                {/* ========================================================= */}
+                {branch && (
+                  <div className="space-y-7 border-t border-border/70 pt-7">
+                    <div>
+                      <p className="eyebrow text-oxblood">{branch.title}</p>
+                      {branch.focus && (
+                        <p className="mt-1.5 text-sm font-semibold text-foreground">
+                          Focus: {branch.focus}
+                        </p>
+                      )}
                     </div>
-                  </div>
-                )}
 
-                {/* ========================================================= */}
-                {/* SCREEN 2 — QUALIFIED (Dynamic by ARR Branch)              */}
-                {/* ========================================================= */}
-                {screen === 2 && branch && (
-                  <div className="space-y-7">
                     {branch.notice && (
                       <div className="rounded-2xl border border-oxblood/25 bg-oxblood/[0.06] p-5 text-sm leading-relaxed text-foreground">
                         {branch.notice}
@@ -697,28 +646,17 @@ function Contact() {
                         className="mt-3 w-full resize-y rounded-xl border border-border bg-card px-4 py-3.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-oxblood"
                       />
                     </label>
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-4">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setErrors({});
-                          setScreen(1);
-                          scrollFormTop();
-                        }}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 font-display text-sm font-bold text-foreground transition-colors hover:border-oxblood/40"
-                      >
-                        <ArrowLeft className="h-4 w-4" /> Back
-                      </button>
-                      <button
-                        type="submit"
-                        className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 font-display text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-oxblood-soft"
-                      >
-                        Request Revenue Audit <ArrowRight className="h-4 w-4" />
-                      </button>
-                    </div>
                   </div>
                 )}
+
+                <div className={branch ? "border-t border-border/70 pt-4" : "pt-2"}>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-display text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-oxblood-soft"
+                  >
+                    Request Revenue Audit <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
               </form>
             )}
           </div>
